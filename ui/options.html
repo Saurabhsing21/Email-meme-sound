@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Email Meme Sounds Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <div class="brand">
+          <img src="../assets/logo.svg" alt="Email Meme Sounds logo" class="brand-logo" />
+          <div>
+            <h1>Email Meme Sounds</h1>
+            <p>Classify Gmail messages and trigger category-specific sounds.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>General</h2>
+        <label class="row">
+          <span>Enable extension</span>
+          <input id="enabled" type="checkbox" />
+        </label>
+        <label class="row">
+          <span>Volume</span>
+          <input id="volume" type="range" min="0" max="1" step="0.05" />
+          <output id="volumeValue"></output>
+        </label>
+        <label class="row">
+          <span>Cooldown (seconds)</span>
+          <input id="cooldownSeconds" type="number" min="0" step="1" />
+        </label>
+        <label class="row">
+          <span>Same email replay wait (seconds)</span>
+          <input id="sameEmailCooldownSeconds" type="number" min="0" step="1" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Confidence</h2>
+        <label class="row">
+          <span>Auto-play threshold</span>
+          <input id="confidenceThreshold" type="number" min="0" max="1" step="0.05" />
+        </label>
+        <label class="row">
+          <span>Low confidence threshold</span>
+          <input id="lowConfidenceThreshold" type="number" min="0" max="1" step="0.05" />
+        </label>
+        <label class="row">
+          <span>Allow low-confidence auto-play</span>
+          <input id="playLowConfidence" type="checkbox" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>LLM Classification (Optional)</h2>
+        <label class="row">
+          <span>Use LLM fallback</span>
+          <input id="llmEnabled" type="checkbox" />
+        </label>
+        <label class="column">
+          <span>Provider</span>
+          <select id="llmProvider">
+            <option value="custom">Custom Endpoint</option>
+            <option value="openai">OpenAI</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="groq">Groq</option>
+            <option value="anthropic">Anthropic</option>
+            <option value="gemini">Google Gemini</option>
+          </select>
+        </label>
+        <label class="column">
+          <span>Model</span>
+          <input id="llmModel" type="text" placeholder="gpt-4o-mini" />
+        </label>
+        <label class="column">
+          <span>Endpoint URL (optional override)</span>
+          <input id="llmEndpoint" type="url" placeholder="https://your-api.example.com/classify" />
+        </label>
+        <label class="column">
+          <span>API key (optional)</span>
+          <input id="llmApiKey" type="password" placeholder="Bearer token value" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Categories & Sounds</h2>
+        <div id="categoryList" class="category-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>Test Classification</h2>
+        <label class="column">
+          <span>Subject</span>
+          <input id="testSubject" type="text" placeholder="We are pleased to offer..." />
+        </label>
+        <label class="column">
+          <span>Snippet</span>
+          <textarea id="testSnippet" rows="3" placeholder="Paste a small email preview..."></textarea>
+        </label>
+        <button id="runClassificationTest" type="button">Run Test</button>
+        <pre id="classificationOutput" class="output"></pre>
+      </section>
+
+      <section class="actions">
+        <button id="saveSettings" type="button">Save Settings</button>
+        <button id="refreshHistory" type="button">Refresh History</button>
+        <span id="status" class="status"></span>
+      </section>
+
+      <section class="card">
+        <h2>Recent Detections</h2>
+        <div id="history" class="history"></div>
+      </section>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

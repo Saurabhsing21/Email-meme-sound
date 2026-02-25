@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Email Meme Sounds</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <div class="brand">
+        <img src="../assets/logo.svg" alt="Email Meme Sounds logo" class="brand-logo" />
+        <div>
+          <h1>Email Meme Sounds</h1>
+          <p class="sub">Quick setup for LLM provider and API key.</p>
+        </div>
+      </div>
+
+      <label class="row">
+        <span>Extension Enabled</span>
+        <input id="enabled" type="checkbox" />
+      </label>
+
+      <label class="row">
+        <span>LLM Enabled</span>
+        <input id="llmEnabled" type="checkbox" />
+      </label>
+
+      <label class="column">
+        <span>Provider</span>
+        <select id="llmProvider">
+          <option value="custom">Custom Endpoint</option>
+          <option value="openai">OpenAI</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="groq">Groq</option>
+          <option value="anthropic">Anthropic</option>
+          <option value="gemini">Google Gemini</option>
+        </select>
+      </label>
+
+      <label class="column">
+        <span>Model</span>
+        <input id="llmModel" type="text" placeholder="gpt-4o-mini" />
+      </label>
+
+      <label class="column">
+        <span>Endpoint (optional override)</span>
+        <input id="llmEndpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions" />
+      </label>
+
+      <label class="column">
+        <span>API Key</span>
+        <input id="llmApiKey" type="password" placeholder="Enter API key" />
+      </label>
+
+      <div class="actions">
+        <button id="saveStart" type="button">Save & Start</button>
+        <button id="openOptions" type="button" class="secondary">Full Settings</button>
+      </div>
+
+      <div id="status" class="status"></div>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

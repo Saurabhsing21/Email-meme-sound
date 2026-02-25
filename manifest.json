@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Email Meme Sounds",
+  "description": "Classify Gmail messages and play category-based sounds.",
+  "version": "0.1.0",
+  "permissions": [
+    "storage",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "ui/options.html",
+  "action": {
+    "default_title": "Email Meme Sounds",
+    "default_popup": "ui/popup.html"
+  }
+}
