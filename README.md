@@ -1,61 +1,71 @@
-# Email Meme Sounds (Chrome Extension)
+# 📧 Email Meme Sounds (Chrome Extension) 🔊
 
-Chrome extension that classifies Gmail emails into categories (rejection, selection, interview, money_credited, promotion, warning, other) and plays a mapped sound.
+**Turn your boring inbox into a chaotic soundboard!**  
+Stop reading emails with your eyes—start hearing them with your *soul*. This Chrome extension uses a mix of keyword magic and LLM "Big Brain" energy to classify your incoming Gmail messages and blast the perfect meme sound.
 
-## What is implemented
+---
 
-- Manifest V3 extension scaffold.
-- Action popup for quick start:
-  - Enable/disable extension.
-  - Select LLM provider.
-  - Set API key, model, and endpoint override.
-- Gmail list watcher for unread incoming threads.
-- Hybrid classifier:
-  - Rule-based keyword scoring.
-  - Optional LLM fallback endpoint.
-- Offscreen audio playback engine.
-- Options page for:
-  - Category toggles.
-  - Sound mapping.
-  - Confidence thresholds.
-  - LLM endpoint/API key.
-  - Cooldown/volume controls.
-  - Manual test classification + sound testing.
-  - Recent detection history.
-- Built-in mapping support for `assets/sounds/faaah.mp3` as the default rejection sound.
+## 🚀 The TL;DR
+You get a rejection email? **"FAAAAH!"**  
+You get paid? **"MONEY!"** (Cha-ching!)  
+You get a promotion? **"SUCCESS!"**  
+You get an interview invite? **"ALERT!"**  
 
-## Load the extension
+It's essentially a laugh track for your professional life.
 
-1. Open Chrome and go to `chrome://extensions`.
-2. Turn on **Developer mode**.
-3. Click **Load unpacked**.
-4. Select this folder: `/Users/apple/Desktop/Faaah`.
+---
 
-## Configure
+## ✨ Features that'll make you go "Wait, really?"
 
-1. Open extension **Options**.
-2. Keep rule-only mode for local classification, or enable LLM fallback and set endpoint.
-3. Adjust thresholds and category sounds.
-4. Open Gmail in a tab and wait for unread incoming rows.
+- 🧠 **Hybrid Brain**: Uses rule-based keyword scoring for the basics and LLM fallback for when things get complicated.
+- 📬 **Gmail Stalker**: Watches your inbox like a hawk (the good kind) and reacts only to new, unread threads.
+- 🎛️ **Full Soundboard Control**:
+  - Map specific sounds to categories like `rejection`, `money_credited`, `interview`, etc.
+  - Test sounds manually (for when you just want to hear the *faaah*).
+  - Adjust volume and cooldown so you don't annoy your neighbors *too* much.
+- 🤖 **AI Ready**: Supports OpenAI, Anthropic, Gemini, Groq, OpenRouter, or your own custom endpoint.
 
-## Quick start from popup
+---
 
-1. Click the extension icon.
-2. Turn on **LLM Enabled**.
-3. Select provider (`OpenAI`, `OpenRouter`, `Groq`, `Anthropic`, `Google Gemini`, or `Custom Endpoint`).
-4. Enter API key and click **Save & Start**.
+## 🛠️ How to Summon (Installation)
 
-## Optional custom sounds
+1. **Clone/Download** this repository.
+2. Open Chrome and navigate to `chrome://extensions`.
+3. Toggle on **Developer mode** (top right corner—feel like a hacker).
+4. Click **Load unpacked** and select the `/Faaah` folder.
+5. Profit. (Or at least, hear the sounds of profit).
 
-1. Put your audio files into `assets/sounds/`.
-2. Current bundled file sounds in this project:
-   - `assets/sounds/faaah.mp3`
-   - `assets/sounds/alert.mp3`
-   - `assets/sounds/sucess.mp3`
-3. In options, choose one of the `file:assets/sounds/...` entries.
+---
 
-## Notes
+## ⚙️ Configuration (The "Big Brain" Stuff)
 
-- Current Gmail detector targets list rows (`tr.zA`) and only processes newly seen unread rows.
-- Current setup requests broad host permissions for flexible LLM endpoint testing; tighten this for production release.
-- Keep API keys out of production extension builds. Prefer a backend proxy/token broker.
+1. **Popup Power**: Click the extension icon to toggle it on/off and set up your API keys quickly.
+2. **Options Page**: Go to the extension options for the deep dives:
+   - Toggle categories you care about.
+   - Set confidence thresholds (don't play sounds for "maybe" rejections).
+   - View your recent detection history to see what the AI thinks of your life.
+
+---
+
+## 🎵 The Current Remix (Included Sounds)
+
+We've bundled some essentials in `assets/sounds/`:
+- `faaah.mp3`: The ultimate rejection anthem.
+- `money.mp3`: The sound of a heavy bag dropping.
+- `sucess.mp3`: For when you're winning at life.
+- `alert.mp3`: Because some things require immediate panic.
+
+*Want more? Drop your own MP3s into `assets/sounds/` and map them in the options!*
+
+---
+
+## 🕯️ Technical Boredom (Notes)
+
+- **Privacy**: We only look at the sender, subject, and snippet of unread emails. Your dark secrets (probably) stay yours.
+- **Permissions**: We ask for broad permissions to let you test custom API endpoints. Use responsibly!
+- **Gmail Version**: Designed for the standard Gmail web interface. If you're using a version from 2004, it might not work.
+
+---
+
+### Made with ❤️ (and probably too much caffeine)
+*Happy emailing!* 💌💨

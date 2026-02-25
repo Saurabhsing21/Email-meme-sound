@@ -12,8 +12,8 @@ const DEFAULT_SOUND_MAP = {
   rejection: "file:assets/sounds/faaah.mp3",
   selection: "file:assets/sounds/sucess.mp3",
   interview: "tone:drum_roll",
-  money_credited: "tone:cash_register",
-  promotion: "tone:cash_register",
+  money_credited: "file:assets/sounds/money.mp3",
+  promotion: "file:assets/sounds/money.mp3",
   warning: "file:assets/sounds/alert.mp3",
   other: "tone:neutral_ping"
 };
@@ -433,9 +433,9 @@ function extractProviderClassification(provider, data) {
   if (provider === "anthropic") {
     const content = Array.isArray(data?.content)
       ? data.content
-          .map((item) => (item && item.type === "text" ? item.text : ""))
-          .join("\n")
-          .trim()
+        .map((item) => (item && item.type === "text" ? item.text : ""))
+        .join("\n")
+        .trim()
       : "";
     return parseClassificationPayload(content);
   }
@@ -444,9 +444,9 @@ function extractProviderClassification(provider, data) {
     const parts = data?.candidates?.[0]?.content?.parts;
     const text = Array.isArray(parts)
       ? parts
-          .map((part) => (typeof part?.text === "string" ? part.text : ""))
-          .join("\n")
-          .trim()
+        .map((part) => (typeof part?.text === "string" ? part.text : ""))
+        .join("\n")
+        .trim()
       : "";
     return parseClassificationPayload(text);
   }

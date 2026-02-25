@@ -10,6 +10,7 @@ const CATEGORIES = [
 
 const SOUND_OPTIONS = [
   { value: "file:assets/sounds/faaah.mp3", label: "Faaah Meme Sound" },
+  { value: "file:assets/sounds/money.mp3", label: "Money Meme Sound" },
   { value: "file:assets/sounds/alert.mp3", label: "Alert Custom Sound" },
   { value: "file:assets/sounds/sucess.mp3", label: "Success Custom Sound" },
   { value: "tone:sad_trombone", label: "Sad Trombone" },
@@ -46,8 +47,8 @@ const DEFAULT_SETTINGS = {
     rejection: "file:assets/sounds/faaah.mp3",
     selection: "file:assets/sounds/sucess.mp3",
     interview: "tone:drum_roll",
-    money_credited: "tone:cash_register",
-    promotion: "tone:cash_register",
+    money_credited: "file:assets/sounds/money.mp3",
+    promotion: "file:assets/sounds/money.mp3",
     warning: "file:assets/sounds/alert.mp3",
     other: "tone:neutral_ping"
   }
